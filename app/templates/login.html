@@ -1,0 +1,4 @@
+﻿{% extends 'base.html' %}{% block title %}Sign in{% endblock %}
+{% block public_content %}<div class="login-page"><div class="login-card"><div class="login-mark">💧</div><h1>AquaTrack</h1><p class="muted">Community water and billing</p>
+{% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label>Username</label><input name="username" required autocomplete="username"><label>Password</label><input type="password" name="password" required autocomplete="current-password"><button class="button primary full">Sign in</button></form><small class="muted">Need a consumer account? <a href="{{ url_for('auth.register') }}">Register here</a>. New accounts require administrator verification.</small></div></div>{% endblock %}

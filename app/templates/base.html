@@ -1,0 +1,24 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}AquaTrack{% endblock %} · AquaTrack</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='notifications.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='payments.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='heading.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='branding.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>{% block extra_head %}{% endblock %}
+</head>
+<body>
+{% if current_user.is_authenticated %}
+<header class="topbar"><a class="brand" href="{{ url_for('main.index') }}"><span class="drop">💧</span><span class="brand-copy"><strong>AquaTrack</strong><small>Community Water Billing and Consumption Monitoring System</small></span></a><div class="top-right"><span>{{ current_user.username }}</span><form method="post" action="{{ url_for('auth.logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="link-button">Sign out</button></form></div></header>
+<div class="shell"><aside class="sidebar">
+{% if current_user.role == 'admin' %}
+<div class="nav-label">MANAGEMENT</div><a href="{{ url_for('admin.dashboard') }}">◫ &nbsp;Overview</a><a href="{{ url_for('admin.consumers') }}">♙ &nbsp;Consumers</a><a href="{{ url_for('admin.readings') }}">◷ &nbsp;Meter readings</a><a href="{{ url_for('admin.bills') }}">▤ &nbsp;Bills</a><a href="{{ url_for('admin.payments') }}">＄ &nbsp;Payments</a><a href="{{ url_for('admin.payment_settings') }}">▦ &nbsp;Payment setup</a><a href="{{ url_for('admin.rates') }}">⚙ &nbsp;Water rates</a><a href="{{ url_for('admin.announcements') }}">▣ &nbsp;Announcements</a><a href="{{ url_for('admin.audit') }}">☷ &nbsp;Activity log</a>
+{% else %}<div class="nav-label">MY ACCOUNT</div><a href="{{ url_for('portal.dashboard') }}">◫ &nbsp;My dashboard</a>{% endif %}
+</aside><main class="content">
+{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-list">{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+{% block content %}{% endblock %}</main></div>
+{% else %}{% block public_content %}{% endblock %}{% endif %}
+</body></html>
